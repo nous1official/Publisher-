@@ -39,19 +39,7 @@
 </section></div>
 <script src="./supabase-config.js"></script>
 <script>
-window.__nous1LoginReady=false;
-document.getElementById("loginForm").addEventListener("submit",function(e){
- if(!window.__nous1LoginReady){
-  e.preventDefault();
-  const s=document.getElementById("loginStatus");
-  s.textContent="Sistem login belum berhasil dimuat. Periksa koneksi internet, lalu muat ulang halaman. Jika tetap muncul, kirim screenshot ini kepada pengelola.";
-  s.style.color="#ffaaa0";
- }
-},true);
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2';"></script>
-<script>
-const createClient=window.supabase&&window.supabase.createClient;
+let createClient;
 const cfg=window.NOUS1_SUPABASE_CONFIG||{}, $=s=>document.querySelector(s);
 const loginBox=$("#login"),app=$("#app"),loginStatus=$("#loginStatus"),status=$("#status");
 let sb,user,editingId=null,editingRecord=null,editingAdId=null,editingAdRecord=null;
@@ -80,5 +68,7 @@ function editAd(a){editingAdId=a.id;editingAdRecord=a;const f=$("#adForm");["tit
 $("#resetAd").onclick=()=>{editingAdId=null;editingAdRecord=null;$("#adForm").reset();$("#adFormTitle").textContent="Tambah iklan"};
 $("#adForm").addEventListener("submit",async e=>{e.preventDefault();try{const d=new FormData(e.currentTarget);let image_url=d.get("creative").size?await upload(d.get("creative")):editingAdRecord?.image_url;if(!image_url)throw Error("Pilih gambar iklan.");const target=d.get("target_url");if(!/^https?:\\/\\//i.test(target))throw Error("Tautan harus diawali http:// atau https://");const rec={id:editingAdId||"ad"+Date.now().toString(36),title:d.get("title"),position:d.get("position"),display_order:Number(d.get("display_order"))||0,target_url:target,image_url,alt_text:d.get("alt_text"),is_active:d.get("is_active")==="true",starts_at:d.get("starts_at")?new Date(d.get("starts_at")).toISOString():null,ends_at:d.get("ends_at")?new Date(d.get("ends_at")).toISOString():null,updated_at:new Date().toISOString()};const {error}=await sb.from("ads").upsert(rec);if(error)throw error;msg(status,"Iklan tersimpan.");$("#resetAd").click();loadAds()}catch(x){msg(status,"Gagal menyimpan iklan: "+x.message,true)}});
 async function deleteAd(id){if(!confirm("Hapus iklan ini?"))return;const {error}=await sb.from("ads").delete().eq("id",id);if(error)msg(status,error.message,true);else loadAds()}
-init();
+import("https://esm.sh/@supabase/supabase-js@2")
+ .then(module=>{createClient=module.createClient;init();})
+ .catch(error=>msg(loginStatus,"Modul login gagal dimuat: "+(error?.message||"periksa koneksi internet atau buka melalui Chrome."),true));
 </script></body></html>
