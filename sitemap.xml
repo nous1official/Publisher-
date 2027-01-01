@@ -1,2 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://nous1official.github.io/Publisher-/</loc></url><url><loc>https://nous1official.github.io/Publisher-/admin.html</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+ <url><loc>https://nous1official.github.io/Publisher-/</loc></url>
+ <url><loc>https://nous1official.github.io/Publisher-/index.html</loc></url>
+ <url><loc>https://nous1official.github.io/Publisher-/page.html?slug=tentang-kami</loc></url>
+ <url><loc>https://nous1official.github.io/Publisher-/page.html?slug=box-redaksi</loc></url>
+ <url><loc>https://nous1official.github.io/Publisher-/page.html?slug=pedoman-media-siber</loc></url>
+ <url><loc>https://nous1official.github.io/Publisher-/page.html?slug=kontak-redaksi</loc></url>
+</urlset>
